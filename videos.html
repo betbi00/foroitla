@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | Comunidad ITLA</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white">
+
+  <!-- ===== Navegación ===== -->
+  <nav class="navbar navbar-expand-lg navbar-itla sticky-top py-3">
+    <div class="container">
+      <a class="brand-itla" href="index.html">
+        <span class="sigla">ITLA</span>
+        <span class="sub"><small>COMUNIDAD</small><strong>ITLA</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-lg-auto my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="comunicados.html">Comunicados</a></li>
+          <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="videos.html">Videos</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="input-group buscador">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Buscar en la comunidad" aria-label="Buscar">
+          </div>
+          <button class="btn-notif" aria-label="Notificaciones"><i class="bi bi-bell"></i><span class="punto"></span></button>
+          <span class="avatar">JS</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="seccion">
+    <div class="container">
+      <p class="eyebrow">Videos de la comunidad</p>
+      <h1 class="mb-4">Aprende con tu comunidad</h1>
+
+      <!-- Video destacado -->
+      <div class="row g-4 align-items-center mb-5">
+        <div class="col-lg-7">
+          <div class="video-principal">
+            <img src="img/video-principal.png" alt="Tech Talk 2025 - Comunidad ITLA">
+            <button class="btn-play" data-bs-toggle="modal" data-bs-target="#modalVideo" aria-label="Reproducir video">
+              <i class="bi bi-play-fill"></i>
+            </button>
+            <!-- La duración (0:56) ya viene impresa en la imagen -->
+            <div class="video-etiqueta">
+              <span class="avatar avatar-azul">ITLA</span>
+              <div><strong>TECH TALK 2025</strong><small>Comunidad ITLA</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 video-titulo">
+          <h2>Tech Talk: innovación y empleabilidad en 2025</h2>
+          <p class="text-gris fs-5 my-4">La Dirección de Vinculación conversa con egresados y empresas sobre las habilidades más buscadas y cómo prepararte desde el primer cuatrimestre.</p>
+          <button class="btn btn-outline-verde" data-bs-toggle="modal" data-bs-target="#modalVideo">
+            Ver video completo <i class="bi bi-arrow-right ms-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Más videos -->
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <a href="#" class="video-mini">
+            <div class="miniatura"><img src="img/video-leer.png" alt=""><i class="bi bi-play"></i></div>
+            <div>
+              <h6>¿Para qué leer?</h6>
+              <small><i class="bi bi-clock me-1"></i>3:12</small>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="#" class="video-mini">
+            <div class="miniatura"><img src="img/video-becas.png" alt=""><i class="bi bi-play"></i></div>
+            <div>
+              <h6>Becas: paso a paso</h6>
+              <small><i class="bi bi-clock me-1"></i>5:40</small>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="#" class="video-mini">
+            <div class="miniatura"><img src="img/video-voluntariado.png" alt=""><i class="bi bi-play"></i></div>
+            <div>
+              <h6>Voluntariado ITLA</h6>
+              <small><i class="bi bi-clock me-1"></i>2:58</small>
+            </div>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <a href="#" class="video-mini">
+            <div class="miniatura"><img src="img/video-laboratorios.png" alt=""><i class="bi bi-play"></i></div>
+            <div>
+              <h6>Laboratorios seguros</h6>
+              <small><i class="bi bi-clock me-1"></i>4:05</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de video (avance: aquí irá el reproductor o un iframe de YouTube) -->
+  <div class="modal fade" id="modalVideo" tabindex="-1" aria-labelledby="tituloVideo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloVideo">Tech Talk 2025</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="ratio ratio-16x9 bg-dark rounded d-flex align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center text-white-50">
+              Próximamente: reproductor de video
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Comunidad ITLA · Instituto Tecnológico Latinoamericano</span>
+      <span>
+        <a href="index.html">Inicio</a> ·
+        <a href="comunicados.html">Comunicados</a> ·
+        <a href="foro.html">Foro</a> ·
+        <a href="videos.html">Videos</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

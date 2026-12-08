@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicados | Comunidad ITLA</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Navegación ===== -->
+  <nav class="navbar navbar-expand-lg navbar-itla sticky-top py-3">
+    <div class="container">
+      <a class="brand-itla" href="index.html">
+        <span class="sigla">ITLA</span>
+        <span class="sub"><small>COMUNIDAD</small><strong>ITLA</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-lg-auto my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="comunicados.html">Comunicados</a></li>
+          <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="input-group buscador">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" id="buscar" class="form-control" placeholder="Buscar comunicados" aria-label="Buscar">
+          </div>
+          <button class="btn-notif" aria-label="Notificaciones"><i class="bi bi-bell"></i><span class="punto"></span></button>
+          <span class="avatar">JS</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="seccion">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <p class="eyebrow">Información oficial</p>
+          <h1 class="mb-0">Comunicados</h1>
+        </div>
+        <!-- Filtro por área -->
+        <select id="filtroArea" class="form-select w-auto" aria-label="Filtrar por área">
+          <option value="todos">Todas las áreas</option>
+          <option value="Rectoría ITLA">Rectoría ITLA</option>
+          <option value="Dirección Académica">Dirección Académica</option>
+          <option value="Servicios Tecnológicos">Servicios Tecnológicos</option>
+        </select>
+      </div>
+
+      <div class="d-grid gap-3" id="listaComunicados">
+
+        <!-- Comunicado 01 -->
+        <article class="comunicado d-flex gap-4" data-area="Rectoría ITLA">
+          <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
+          <div>
+            <div class="meta">09 ene 2025 &nbsp;•&nbsp; Rectoría ITLA</div>
+            <h3>Circular 01-2025: lineamientos para el nuevo período académico</h3>
+            <p>Conoce las fechas clave, procesos de inscripción y orientaciones generales para iniciar con éxito.</p>
+            <div class="d-flex gap-4">
+              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+            </div>
+          </div>
+          <span class="numero">01</span>
+        </article>
+
+        <!-- Comunicado 02 -->
+        <article class="comunicado d-flex gap-4" data-area="Dirección Académica">
+          <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
+          <div>
+            <div class="meta">20 dic 2024 &nbsp;•&nbsp; Dirección Académica</div>
+            <h3>Reglamento actualizado de evaluación estudiantil</h3>
+            <p>Documento de referencia para estudiantes y docentes sobre criterios, calificaciones y recuperación.</p>
+            <div class="d-flex gap-4">
+              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+            </div>
+          </div>
+          <span class="numero">02</span>
+        </article>
+
+        <!-- Comunicado 03 -->
+        <article class="comunicado d-flex gap-4" data-area="Servicios Tecnológicos">
+          <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
+          <div>
+            <div class="meta">17 dic 2024 &nbsp;•&nbsp; Servicios Tecnológicos</div>
+            <h3>Comunicado sobre uso responsable de laboratorios</h3>
+            <p>Recomendaciones para cuidar los equipos y mantener espacios de aprendizaje seguros.</p>
+            <div class="d-flex gap-4">
+              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+            </div>
+          </div>
+          <span class="numero">03</span>
+        </article>
+      </div>
+
+      <p id="sinResultados" class="text-gris mt-4 d-none">No se encontraron comunicados.</p>
+    </div>
+  </main>
+
+  <!-- Modal de lectura (avance: contenido de ejemplo) -->
+  <div class="modal fade" id="modalComunicado" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloModal">Comunicado</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-gris">
+          <p>Aquí se mostrará el texto completo del comunicado oficial. En esta etapa del proyecto el contenido es de ejemplo.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="#" class="btn btn-itla"><i class="bi bi-download me-2"></i>Descargar PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Comunidad ITLA · Instituto Tecnológico Latinoamericano</span>
+      <span>
+        <a href="index.html">Inicio</a> ·
+        <a href="comunicados.html">Comunicados</a> ·
+        <a href="foro.html">Foro</a> ·
+        <a href="videos.html">Videos</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

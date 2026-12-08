@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Comunidad ITLA</title>
+
+  <!-- Bootstrap 5 + íconos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Barra superior ===== -->
+  <div class="topbar d-none d-md-block">
+    <div class="container">Comunidad ITLA &nbsp;•&nbsp; Instituto Tecnológico Latinoamericano</div>
+  </div>
+
+  <!-- ===== Navegación ===== -->
+  <nav class="navbar navbar-expand-lg navbar-itla sticky-top py-3">
+    <div class="container">
+      <a class="brand-itla" href="index.html">
+        <span class="sigla">ITLA</span>
+        <span class="sub"><small>COMUNIDAD</small><strong>ITLA</strong></span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-lg-auto my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="comunicados.html">Comunicados</a></li>
+          <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="input-group buscador">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Buscar en la comunidad" aria-label="Buscar">
+          </div>
+          <button class="btn-notif" aria-label="Notificaciones"><i class="bi bi-bell"></i><span class="punto"></span></button>
+          <span class="avatar">JS</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="eyebrow eyebrow-linea">Espacio de información institucional</p>
+            <h1>Todo ITLA,<br><span class="text-verde">en un solo lugar.</span></h1>
+            <p class="lead my-4">Conectamos a nuestra comunidad con anuncios, comunicados y conversaciones que hacen avanzar el aprendizaje.</p>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+              <a href="foro.html" class="btn btn-itla">Explorar el foro <i class="bi bi-arrow-right ms-2"></i></a>
+              <a href="comunicados.html" class="link-flecha">Ver comunicados <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <img src="img/logo-itla.png" alt="Escudo del Instituto Tecnológico Latinoamericano">
+              <div class="hero-chip chip-arriba">
+                <i class="bi bi-shield-check me-2"></i> Contenido verificado
+              </div>
+              <div class="hero-chip chip-abajo d-flex align-items-center gap-3">
+                <span class="avatar avatar-azul">AM</span>
+                <div>
+                  Comunidad activa
+                  <div class="text-gris fw-normal small">+2,400 miembros</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="row stats g-0 mt-5">
+          <div class="col-6 col-md-3 stat">
+            <div class="numero">24</div>
+            <div class="etiqueta">Anuncios este mes</div>
+          </div>
+          <div class="col-6 col-md-3 stat">
+            <div class="numero">08</div>
+            <div class="etiqueta">Comunicados recientes</div>
+          </div>
+          <div class="col-6 col-md-3 stat">
+            <div class="numero">1.2k</div>
+            <div class="etiqueta">Conversaciones activas</div>
+          </div>
+          <div class="col-6 col-md-3 stat">
+            <div class="numero">06</div>
+            <div class="etiqueta">Videos de la comunidad</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Secciones del portal ===== -->
+    <section class="seccion">
+      <div class="container">
+        <p class="eyebrow">La propuesta</p>
+        <h2 class="mb-4">Explora la comunidad</h2>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <a href="#anuncios" class="card-seccion">
+              <span class="icono-circulo ic-anuncios"><i class="bi bi-megaphone"></i></span>
+              <h5>Anuncios</h5>
+              <p>Avisos del mes: eventos, fechas y novedades.</p>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="comunicados.html" class="card-seccion">
+              <span class="icono-circulo ic-comunicados"><i class="bi bi-newspaper"></i></span>
+              <h5>Comunicados</h5>
+              <p>Documentos oficiales con descarga en PDF.</p>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="foro.html" class="card-seccion">
+              <span class="icono-circulo ic-foro"><i class="bi bi-chat-square-text"></i></span>
+              <h5>Foro</h5>
+              <p>Conversaciones por categoría con autores verificados.</p>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="videos.html" class="card-seccion">
+              <span class="icono-circulo ic-videos"><i class="bi bi-camera-video"></i></span>
+              <h5>Videos</h5>
+              <p>Charlas, tutoriales y eventos de la comunidad.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Anuncios del mes ===== -->
+    <section class="seccion pt-0" id="anuncios">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <div>
+            <p class="eyebrow">Anuncios</p>
+            <h2 class="mb-0">Avisos del mes</h2>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Evento</span>
+                <h5 class="card-title">Tech Talk 2025</h5>
+                <p class="card-text text-gris">Innovación y empleabilidad con egresados y empresas invitadas.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 24 ene 2025</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Fecha límite</span>
+                <h5 class="card-title">Convocatoria de becas</h5>
+                <p class="card-text text-gris">Entrega de documentos en la Oficina de Becas.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 31 ene 2025</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Novedad</span>
+                <h5 class="card-title">Inicio de cuatrimestre</h5>
+                <p class="card-text text-gris">Consulta horarios y lineamientos del nuevo período académico.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 03 feb 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Comunidad ITLA · Instituto Tecnológico Latinoamericano</span>
+      <span>
+        <a href="index.html">Inicio</a> ·
+        <a href="comunicados.html">Comunicados</a> ·
+        <a href="foro.html">Foro</a> ·
+        <a href="videos.html">Videos</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
