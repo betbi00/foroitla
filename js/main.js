@@ -123,3 +123,105 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// =========================================================
+// Modo nocturno: la luna lo pone y lo quita en todas las páginas.
+// Siempre empieza en claro; la elección se recuerda en el navegador.
+// (El <head> de cada página aplica el tema guardado antes de pintar.)
+// =========================================================
+(() => {
+  const html = document.documentElement;
+  const oscuro = () => html.getAttribute("data-bs-theme") === "dark";
+
+  function pintar(b) {
+    b.innerHTML = `<i class="bi bi-moon-stars${oscuro() ? "-fill" : ""}"></i>`;
+    b.title = oscuro() ? "Quitar modo nocturno" : "Poner modo nocturno";
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-pressed", String(oscuro()));
+  }
+
+  function aplicar(tema, guardar = true) {
+    if (tema === "oscuro") html.setAttribute("data-bs-theme", "dark");
+    else html.removeAttribute("data-bs-theme");
+    if (guardar) {
+      try { localStorage.setItem("tema", tema); } catch (e) { /* modo privado: no se guarda */ }
+    }
+    document.querySelectorAll(".btn-tema").forEach(pintar);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-tema";
+    b.addEventListener("click", () => aplicar(oscuro() ? "claro" : "oscuro"));
+    pintar(b);
+    const lugar = document.getElementById("zonaTema");
+    if (lugar) lugar.replaceWith(b);
+    else {
+      b.classList.add("flotante");
+      document.body.appendChild(b);
+    }
+    // Se imprime siempre en claro
+    let antes;
+    addEventListener("beforeprint", () => { antes = oscuro() ? "oscuro" : "claro"; aplicar("claro", false); });
+    addEventListener("afterprint", () => aplicar(antes, false));
+  });
+})();
+
+// ---------- Aviso flotante (toast) ----------
+function aviso(mensaje) {
+  let zona = document.getElementById("zonaAvisos");
+  if (!zona) {
+    zona = document.createElement("div");
+    zona.id = "zonaAvisos";
+    zona.className = "toast-container position-fixed bottom-0 end-0 p-3";
+    zona.setAttribute("aria-live", "polite");
+    document.body.appendChild(zona);
+  }
+  const t = document.createElement("div");
+  t.className = "toast align-items-center border-0 text-white bg-verde";
+  t.setAttribute("role", "status");
+  t.innerHTML = `<div class="d-flex"><div class="toast-body"></div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>`;
+  t.querySelector(".toast-body").textContent = mensaje;
+  zona.appendChild(t);
+  t.addEventListener("hidden.bs.toast", () => t.remove());
+  new bootstrap.Toast(t, { delay: 4000 }).show();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // ---------- Videos: todavía sin enlace de YouTube ----------
+  document.querySelectorAll("[data-video]").forEach((el) =>
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      aviso(`"${el.dataset.video}" todavía no tiene enlace de YouTube. Estará disponible pronto.`);
+    })
+  );
+
+  // ---------- Foro: la conversación completa todavía no existe en esta versión ----------
+  document.getElementById("listaTemas")?.addEventListener("click", (e) => {
+    const enlace = e.target.closest('a[href="#"]');
+    if (!enlace) return;
+    e.preventDefault();
+    aviso("Vista de diseño: la conversación completa estará disponible pronto.");
+  });
+
+  // ---------- Login: validación del formulario (vista de diseño, sin servidor) ----------
+  document.querySelectorAll(".ver-contrasena").forEach((b) =>
+    b.addEventListener("click", () => {
+      const input = b.previousElementSibling;
+      const ver = input.type === "password";
+      input.type = ver ? "text" : "password";
+      b.innerHTML = `<i class="bi bi-eye${ver ? "-slash" : ""}"></i>`;
+      b.setAttribute("aria-label", ver ? "Ocultar contraseña" : "Mostrar contraseña");
+    })
+  );
+  document.querySelectorAll("form.form-acceso").forEach((form) =>
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) return;
+      aviso("Vista de diseño: el inicio de sesión todavía no está conectado.");
+    })
+  );
+});

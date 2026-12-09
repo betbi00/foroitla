@@ -8,34 +8,39 @@ Proyecto de la materia de **Diseño Web**: Ingeniería en Tecnologías de la Inf
 
 En la escuela los avisos llegan por muchos lados (grupos de mensajes, correos, carteles) y no siempre sabes cuál es la información oficial. El Foro ITLA es un portal donde la comunidad puede consultar todo en un solo lugar y platicar sobre lo que le importa.
 
+Esta versión es **solo el diseño** (front-end): las páginas tienen contenido de ejemplo y todavía no se conectan a una base de datos.
+
 ## Secciones
 
 | Página | Qué tiene |
 |---|---|
-| `index.html` | **Inicio**: portada, resumen de actividad y avisos del mes |
+| `index.html` | **Inicio**: estadísticas, secciones de la comunidad y avisos del mes |
 | `comunicados.html` | **Comunicados**: documentos oficiales con búsqueda y filtro por área |
-| `foro.html` | **Foro**: conversaciones por categoría, filtros y botón para publicar un tema nuevo |
-| `videos.html` | **Videos**: charlas, tutoriales y eventos de la comunidad |
+| `foro.html` | **Foro**: temas por categoría, búsqueda y formulario para publicar un tema (se agrega solo en la página) |
+| `videos.html` | **Videos**: video destacado y lista (marcados como "Próximamente" hasta tener sus enlaces de YouTube) |
+| `login.html` | **Entrar / crear cuenta**: diseño del formulario, solo para correos **@itla.mx** |
+| `404.html` | Página de error para enlaces que no existen |
+
+## Diseño
+
+- **Colores oficiales ITLA** (ver `herramientas/pantone y tipografía itla.pdf`), definidos como variables al inicio de `css/styles.css`:
+  azul marino `#1F3154`, azul turquesa `#0A7B9C`, azul petróleo `#04536D` y azul noche `#19203B`.
+- **Modo nocturno**: el botón de luna de la barra lo pone y lo quita. El sitio empieza en claro y el navegador recuerda la elección.
+- **Insignias de rol** con colores de la paleta: Docente, Oficial, Departamento, Dirección.
+- Diseño adaptable a celular.
 
 ## Hecho con
 
-- HTML
-- CSS
-- [Bootstrap 5](https://getbootstrap.com/) y Bootstrap Icons
-- Un poco de JavaScript para los filtros y el formulario del foro
+- HTML, CSS, [Bootstrap 5](https://getbootstrap.com/) y Bootstrap Icons
+- JavaScript sin frameworks (`js/main.js`)
 
 ## Cómo verlo
 
-Descarga o clona el repositorio y abre `index.html` en el navegador. Se necesita internet para que carguen Bootstrap y la tipografía.
+Abre `index.html` en el navegador, o copia la carpeta a `htdocs` de XAMPP y entra a `http://localhost/foroitla`.
 
-## Estado del proyecto
+### Al cambiar CSS o JavaScript
 
-Este es un **avance**. Ya funcionan las cuatro pantallas, la navegación, los filtros y la versión para celular. Falta:
-
-- Guardar los temas del foro en una base de datos
-- Subir los PDF y videos reales
-- Inicio de sesión
-- Pantalla para ver y responder una conversación
+Los navegadores guardan `css/` y `js/` en caché. Cuando cambies alguno, sube el número de versión en los enlaces de **todas** las páginas (por ejemplo `styles.css?v=3` → `styles.css?v=4`); si no, quien ya visitó el sitio seguirá viendo la versión anterior.
 
 ## Equipo
 
