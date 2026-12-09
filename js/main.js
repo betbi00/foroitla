@@ -198,6 +198,14 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   );
 
+  // ---------- Foro: la conversación completa todavía no existe en esta versión ----------
+  document.getElementById("listaTemas")?.addEventListener("click", (e) => {
+    const enlace = e.target.closest('a[href="#"]');
+    if (!enlace) return;
+    e.preventDefault();
+    aviso("Vista de diseño: la conversación completa estará disponible pronto.");
+  });
+
   // ---------- Login: validación del formulario (vista de diseño, sin servidor) ----------
   document.querySelectorAll(".ver-contrasena").forEach((b) =>
     b.addEventListener("click", () => {
