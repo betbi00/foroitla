@@ -85,8 +85,11 @@ switch ($accion) {
         responder(['ok' => true, 'csrf' => $_SESSION['csrf']]);
 
     case 'registro':
-        $nombre = texto($datos, 'nombre', 'El nombre', 3, 80);
+        $nombre = texto($datos, 'nombre', 'El nombre', 3, 60);
         $correo = correoValido($datos);
+        if (mb_strlen($correo) > 60) {
+            fallar('El correo no puede pasar de 60 caracteres.');
+        }
         $contrasena = contrasenaSegura($datos, 'contrasena');
         $dominios = $CONFIG['dominiosPermitidos'];
         if ($dominios && !in_array(substr(strrchr($correo, '@'), 1), $dominios, true)) {

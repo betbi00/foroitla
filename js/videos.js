@@ -2,7 +2,7 @@
 // Página Videos: destacado, lista y reproductor de YouTube
 // =========================================================
 document.addEventListener("DOMContentLoaded", async () => {
-  const { api, esc, parametro, cargando, mostrarError } = App;
+  const { api, esc, parametro, cargando, mostrarError, aviso } = App;
   const destacado = document.getElementById("videoDestacado");
   const lista = document.getElementById("listaVideos");
   const modalEl = document.getElementById("modalVideo");
@@ -14,16 +14,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   function abrir(id) {
     const v = videos.find((x) => x.id === Number(id));
     if (!v) return;
+    if (!v.youtubeId) {
+      aviso(`"${v.titulo}" todavía no tiene enlace de YouTube. Estará disponible pronto.`);
+      return;
+    }
     document.getElementById("tituloVideo").textContent = v.titulo;
     document.getElementById("descripcionVideo").textContent = v.descripcion;
-    if (v.youtubeId) {
-      // youtube-nocookie: no guarda cookies de seguimiento hasta que se reproduce
-      reproductor.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0"
-        title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
-    } else {
-      reproductor.innerHTML = `<div class="d-flex align-items-center justify-content-center text-white-50 text-center p-4">
-        <div><i class="bi bi-camera-video-off fs-1 d-block mb-2"></i>Este video estará disponible pronto.</div></div>`;
-    }
+    // youtube-nocookie: no guarda cookies de seguimiento hasta que se reproduce
+    reproductor.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0"
+      title="${esc(v.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
     history.replaceState(null, "", "videos.html?v=" + v.id);
   }
@@ -67,6 +66,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2>${esc(principal.titulo)}</h2>
       ${principal.descripcion ? `<p class="text-gris fs-5 my-4">${esc(principal.descripcion)}</p>` : '<div class="my-4"></div>'}
       ${principal.duracion ? `<p class="text-gris"><i class="bi bi-clock me-1"></i>${esc(principal.duracion)}</p>` : ""}
+      ${principal.youtubeId ? "" : `<p><span class="badge-proximamente"><i class="bi bi-hourglass-split me-1"></i>Próximamente</span></p>`}
       <button class="btn btn-outline-verde" data-video="${principal.id}">
         Ver video completo <i class="bi bi-arrow-right ms-2"></i>
       </button>
@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div>
           <h6>${esc(v.titulo)}</h6>
           ${v.duracion ? `<small><i class="bi bi-clock me-1"></i>${esc(v.duracion)}</small>` : ""}
+          ${v.youtubeId ? "" : `<span class="badge-proximamente d-table mt-1">Próximamente</span>`}
         </div>
       </a>
     </div>`

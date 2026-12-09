@@ -8,6 +8,10 @@ DirectoryIndex index.html
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Las páginas se revisan en cada visita, así los cambios se ven sin borrar la caché
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 
 # Archivos que nunca deben descargarse desde el navegador
@@ -26,8 +30,11 @@ DirectoryIndex index.html
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  # Las páginas siempre se revisan; el CSS y JS llevan ?v=N en el enlace para forzar la versión nueva
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
 </IfModule>
 
 <IfModule mod_deflate.c>

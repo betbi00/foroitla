@@ -11,8 +11,8 @@ $config = [
     'dbUsuario' => 'root',
     'dbContrasena' => '',
     'zonaHoraria' => 'America/Mexico_City',
-    // Si se llena, solo se aceptan registros con correos de estos dominios. Ej. ['itla.mx']
-    'dominiosPermitidos' => [],
+    // Solo se aceptan registros con correos de estos dominios. Con [] se acepta cualquiera.
+    'dominiosPermitidos' => ['itla.mx'],
     // Tamaño máximo de PDF en MB (revisa también upload_max_filesize de PHP)
     'pdfMaxMb' => 10,
     // Cuentas que se pueden crear por hora desde una misma IP (contra registros masivos).
@@ -35,6 +35,12 @@ foreach (['dbHost' => 'FORO_DB_HOST', 'dbPuerto' => 'FORO_DB_PUERTO', 'dbNombre'
     if ($valor !== false) {
         $config[$clave] = $valor;
     }
+}
+
+// FORO_DOMINIOS="itla.mx,otro.mx" (vacío = cualquier dominio; útil para las pruebas automáticas)
+$dominios = getenv('FORO_DOMINIOS');
+if ($dominios !== false) {
+    $config['dominiosPermitidos'] = array_values(array_filter(array_map('trim', explode(',', strtolower($dominios)))));
 }
 
 return $config;

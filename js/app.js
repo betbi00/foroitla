@@ -246,8 +246,8 @@ const App = (() => {
               <div class="mb-3"><label class="form-label" for="cActual">Contraseña actual</label>
                 <input type="password" class="form-control" id="cActual" autocomplete="current-password" required></div>
               <div class="mb-3"><label class="form-label" for="cNueva">Nueva contraseña</label>
-                <input type="password" class="form-control" id="cNueva" autocomplete="new-password" minlength="8" maxlength="72" required>
-                <div class="form-text">Mínimo 8 caracteres, con letras y números.</div></div>
+                <input type="password" class="form-control" id="cNueva" autocomplete="new-password" minlength="8" maxlength="64" required>
+                <div class="form-text">De 8 a 64 caracteres, con letras y números.</div></div>
               <div class="alert alert-danger d-none mb-0" role="alert"></div>
             </div>
             <div class="modal-footer">
@@ -320,7 +320,48 @@ const App = (() => {
     };
   }
 
+  // ---------- Modo nocturno ----------
+  // Siempre empieza en claro; la luna lo cambia y se recuerda en el navegador.
+  // El <head> de cada página aplica el tema guardado antes de pintar (sin destello blanco).
+  const temaActual = () => (document.documentElement.getAttribute("data-bs-theme") === "dark" ? "oscuro" : "claro");
+
+  function aplicarTema(tema, guardar = true) {
+    if (tema === "oscuro") document.documentElement.setAttribute("data-bs-theme", "dark");
+    else document.documentElement.removeAttribute("data-bs-theme");
+    if (guardar) {
+      try { localStorage.setItem("tema", tema); } catch (e) { /* modo privado: no se guarda */ }
+    }
+    document.querySelectorAll(".btn-tema").forEach(pintarBotonTema);
+  }
+
+  function pintarBotonTema(b) {
+    const oscuro = temaActual() === "oscuro";
+    b.innerHTML = `<i class="bi bi-moon-stars${oscuro ? "-fill" : ""}"></i>`;
+    b.title = oscuro ? "Quitar modo nocturno" : "Poner modo nocturno";
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-pressed", String(oscuro));
+  }
+
+  function prepararTema() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-tema";
+    b.addEventListener("click", () => aplicarTema(temaActual() === "oscuro" ? "claro" : "oscuro"));
+    pintarBotonTema(b);
+    const zona = document.getElementById("zonaUsuario");
+    if (zona) zona.before(b);
+    else {
+      b.classList.add("flotante");
+      document.body.appendChild(b);
+    }
+    // Se imprime siempre en claro
+    let antes;
+    addEventListener("beforeprint", () => { antes = temaActual(); aplicarTema("claro", false); });
+    addEventListener("afterprint", () => aplicarTema(antes, false));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    prepararTema();
     prepararBuscador();
     pintarUsuario();
   });

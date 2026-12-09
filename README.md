@@ -44,7 +44,7 @@ Requisitos: Apache con PHP 8.1 o más reciente (extensiones `pdo_mysql`, `mbstri
    GRANT SELECT, INSERT, UPDATE, DELETE ON foroitla.* TO 'foroitla'@'localhost';
    ```
 3. **Configura la conexión:** copia `api/config.ejemplo.php` como `api/config.local.php` y pon el usuario y la contraseña de MySQL. Ese archivo no se sube a Git.
-   - `dominiosPermitidos => ['itla.mx']` limita el registro a correos institucionales.
+   - Por defecto solo se pueden crear cuentas con correo **@itla.mx**. Para aceptar cualquier correo pon `dominiosPermitidos => []`.
    - `https => true` si el sitio va con HTTPS.
 4. **Permisos:** el servidor web debe poder escribir en `uploads/` (ahí se guardan los PDF y las miniaturas):
    ```bash
@@ -63,6 +63,10 @@ El archivo `.htaccess` ya incluido bloquea el acceso a la configuración, a la b
 
 Si usas **nginx**, agrega reglas equivalentes: denegar `/api/config*.php`, `/api/nucleo.php`, `/database/`, `/herramientas/` y `/pruebas/`, y no ejecutar PHP en `/uploads/`.
 
+### Al cambiar CSS o JavaScript
+
+Los navegadores guardan `css/` y `js/` en caché un día. Cuando cambies alguno, sube el número de versión en los enlaces de **todas** las páginas (por ejemplo `styles.css?v=2` → `styles.css?v=3`); si no, quien ya visitó el sitio seguirá viendo la versión anterior.
+
 ### Videos
 
 Los videos se suben a YouTube (pueden ser "No listados") y en el panel solo se pega el enlace. Así no se gasta espacio ni ancho de banda del servidor.
@@ -79,6 +83,8 @@ Los videos se suben a YouTube (pueden ser "No listados") y en el panel solo se p
 ## Pruebas
 
 En `pruebas/` hay scripts en Python (sin dependencias externas):
+
+Las pruebas crean cuentas `@prueba.local` y `@estres.local`, así que mientras corren el servidor debe aceptar cualquier dominio: en Apache agrega `SetEnv FORO_DOMINIOS ""` (o pon `dominiosPermitidos => []` en `config.local.php`) y quítalo al terminar.
 
 ```bash
 # 77 pruebas funcionales: registro, permisos, foro, notificaciones, límites, panel admin, archivos protegidos

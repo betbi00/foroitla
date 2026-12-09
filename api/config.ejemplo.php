@@ -7,6 +7,7 @@ return [
     'dbNombre' => 'foroitla',
     'dbUsuario' => 'foroitla',
     'dbContrasena' => 'CAMBIA_ESTA_CONTRASENA',
-    // 'dominiosPermitidos' => ['itla.mx'],
+    // Por defecto solo se aceptan registros @itla.mx. Para aceptar cualquier correo:
+    // 'dominiosPermitidos' => [],
     // 'https' => true,
 ];
