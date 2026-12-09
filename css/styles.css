@@ -4,23 +4,23 @@
    ========================================================= */
 
 :root {
-  /* Paleta (diapositiva "Sistema visual") */
-  --azul-itla: #23548A;
-  --verde-azulado: #3B7F79;
-  --azul-boton: #2F6F96;
-  --menta: #DCEDEA;
+  /* Paleta oficial ITLA (herramientas/pantone y tipografía itla.pdf) */
+  --azul-itla: #1F3154;      /* ITLA azul marino */
+  --verde-azulado: #0A7B9C;  /* ITLA azul turquesa (acento) */
+  --azul-boton: #04536D;     /* ITLA azul petróleo */
+  --menta: #E1F0F5;          /* tinte claro de #0A7B9C */
   --fondo: #F6F8FA;
-  --morado: #6E5DA8;
-  --texto: #1F2A37;
+  --morado: #19203B;         /* ITLA azul noche */
+  --texto: #19203B;
   --texto-gris: #5B6B7B;
   --borde: #E3E8EE;
-  --verde-claro: #8CCBC0;
+  --verde-claro: #7FC3D6;    /* acento claro sobre fondos oscuros */
 
   /* Sobrescribimos variables de Bootstrap */
   --bs-body-font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   --bs-body-color: var(--texto);
   --bs-body-bg: var(--fondo);
-  --bs-link-color-rgb: 47, 111, 150;
+  --bs-link-color-rgb: 10, 123, 156;
 }
 
 body {
@@ -203,7 +203,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 0;
 }
 .btn-verde:hover {
-  background: #316b66;
+  background: var(--azul-boton);
   color: #fff;
 }
 .btn-outline-verde {
@@ -239,8 +239,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .rol-docente { background: var(--verde-azulado); }
 .rol-oficial { background: var(--azul-boton); }
-.rol-departamento { background: #1C4775; }
-.rol-direccion { background: var(--morado); }
+.rol-departamento { background: #508D83; } /* ITLA verde (bachillerato) */
+.rol-direccion { background: #80162F; }    /* ITLA vino (posgrados) */
 
 .tag {
   display: inline-block;
@@ -292,7 +292,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--borde);
   border-radius: .6rem;
   padding: .75rem 1rem;
-  box-shadow: 0 6px 20px rgba(35, 84, 138, .08);
+  box-shadow: 0 6px 20px rgba(31, 49, 84, .08);
   font-weight: 600;
   color: var(--azul-itla);
 }
@@ -333,7 +333,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .card-seccion:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(35, 84, 138, .1);
+  box-shadow: 0 10px 25px rgba(31, 49, 84, .1);
 }
 .card-seccion p { color: var(--texto-gris); margin: 0; }
 .icono-circulo {
@@ -350,7 +350,7 @@ h1, h2, h3, h4, h5, h6 {
 .ic-anuncios { background: var(--azul-itla); }
 .ic-comunicados { background: var(--verde-azulado); }
 .ic-foro { background: var(--azul-boton); }
-.ic-videos { background: #D9A28A; }
+.ic-videos { background: #DC962C; } /* ITLA naranja */
 
 /* ---------- Encabezado de sección interna ---------- */
 .seccion {
@@ -371,7 +371,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: box-shadow .2s;
 }
 .comunicado:hover {
-  box-shadow: 0 6px 18px rgba(35, 84, 138, .08);
+  box-shadow: 0 6px 18px rgba(31, 49, 84, .08);
 }
 .comunicado .icono-doc {
   width: 3.5rem;
@@ -501,7 +501,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 5.5rem;
   height: 4rem;
   border-radius: .75rem;
-  background: rgba(59, 127, 121, .92);
+  background: rgba(10, 123, 156, .92);
   color: #fff;
   font-size: 2rem;
   display: flex;
@@ -527,7 +527,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: .8rem;
 }
 .video-etiqueta div {
-  background: rgba(35, 84, 138, .85);
+  background: rgba(31, 49, 84, .85);
   padding: .3rem .7rem;
   line-height: 1.2;
 }
@@ -575,7 +575,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Footer ---------- */
 .footer {
-  background: #1C4775;
+  background: var(--morado);
   color: rgba(255, 255, 255, .75);
   padding: 2rem 0;
   font-size: .9rem;
@@ -596,3 +596,121 @@ h1, h2, h3, h4, h5, h6 {
   .comunicado { padding: 1.25rem; }
   .comunicado .numero { display: none; }
 }
+
+/* =========================================================
+   Componentes agregados (versión con base de datos)
+   ========================================================= */
+.bg-verde { background-color: var(--verde-azulado) !important; }
+.min-w-0 { min-width: 0; }
+.rol-admin { background: #C64832; } /* ITLA rojo */
+.rol-estudiante { background: var(--texto-gris); }
+
+/* Enfoque visible para teclado */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--verde-claro);
+  outline-offset: 2px;
+}
+
+/* Estado de listas: cargando, vacío o error */
+.estado-lista {
+  background: #fff;
+  border: 1px dashed var(--borde);
+  border-radius: .5rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--texto-gris);
+}
+.estado-lista.claro {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .25);
+  color: rgba(255, 255, 255, .8);
+  margin-top: 1rem;
+}
+.estado-lista.claro a { color: #fff; }
+
+/* Menú de usuario y notificaciones */
+button.avatar { cursor: pointer; }
+.panel-notif {
+  width: min(360px, 92vw);
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 0;
+}
+.panel-notif .notif {
+  display: block;
+  padding: .7rem 1rem;
+  border-bottom: 1px solid var(--borde);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: .9rem;
+}
+.panel-notif .notif small { display: block; color: var(--texto-gris); }
+.panel-notif .notif.nueva { background: var(--menta); }
+.panel-notif .notif:hover { background: #EEF2F4; }
+
+/* Foro */
+.orden-foro { width: auto; background-color: rgba(255,255,255,.95); }
+.resumen-foro { color: rgba(255, 255, 255, .65); }
+.tema h3 { word-break: break-word; }
+.foro-seccion .btn-outline-light { border-radius: 2rem; }
+
+/* Conversación */
+.contenedor-tema { max-width: 900px; }
+.tema-detalle h1 { word-break: break-word; }
+.mensaje { color: var(--texto); line-height: 1.65; word-break: break-word; }
+.mensaje p:last-child { margin-bottom: 0; }
+.tag { text-decoration: none; }
+.tag:hover { background: var(--menta); color: var(--verde-azulado); }
+.respuesta { scroll-margin-top: 110px; }
+.respuesta:target { box-shadow: 0 0 0 3px var(--verde-claro) !important; }
+.pagination .page-link { color: var(--azul-boton); }
+.pagination .active .page-link { background: var(--verde-azulado); border-color: var(--verde-azulado); color: #fff; }
+
+/* Comunicados */
+.texto-comunicado { color: var(--texto); line-height: 1.7; white-space: normal; }
+
+/* Login */
+.pagina-login { background: linear-gradient(135deg, var(--fondo) 55%, var(--menta)); min-height: 100vh; }
+.min-vh-75 { min-height: 75vh; }
+.login-escudo { width: 220px; border-radius: 50%; opacity: .9; }
+.pestanas-login .nav-link { color: var(--texto-gris); font-weight: 600; }
+.pestanas-login .nav-link.active { background: var(--azul-boton); color: #fff; }
+
+/* Administración */
+.buscador-admin { max-width: 420px; }
+.contenido-reportado {
+  background: var(--fondo);
+  border-left: 3px solid var(--borde);
+  padding: .5rem .8rem;
+  color: var(--texto-gris);
+  font-size: .9rem;
+  white-space: pre-wrap;
+}
+
+/* Impresión: solo el contenido útil */
+@media print {
+  .navbar, .topbar, .footer, .btn, .modal-footer, .btn-close, #zonaAvisos { display: none !important; }
+  body { background: #fff; }
+  body.imprimiendo-modal > *:not(.modal) { display: none !important; }
+  body.imprimiendo-modal .modal { position: static; display: block !important; }
+  body.imprimiendo-modal .modal-dialog { max-width: 100%; margin: 0; }
+  body.imprimiendo-modal .modal-content { border: 0; }
+  body.imprimiendo-modal .modal-dialog-scrollable .modal-body { overflow: visible; }
+  body.imprimiendo-modal .modal-backdrop { display: none !important; }
+}
+
+/* Menos movimiento para quien lo prefiera */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 575.98px) {
+  .tema { gap: 0 !important; }
+  .orden-foro { width: 100%; }
+  .filtros { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: .25rem; }
+  .filtros .btn { white-space: nowrap; }
+}
+
+/* Pie de página siempre al fondo, aunque la página sea corta */
+body:not(.pagina-login) { display: flex; flex-direction: column; min-height: 100vh; }
+body:not(.pagina-login) > main { flex: 1 0 auto; }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | Comunidad ITLA</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo-itla.png">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Navegación ===== -->
+  <nav class="navbar navbar-expand-lg navbar-itla sticky-top py-3">
+    <div class="container">
+      <a class="brand-itla" href="index.html">
+        <span class="sigla">ITLA</span>
+        <span class="sub"><small>COMUNIDAD</small><strong>ITLA</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-lg-auto my-3 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="comunicados.html">Comunicados</a></li>
+          <li class="nav-item"><a class="nav-link" href="foro.html">Foro</a></li>
+          <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div id="zonaUsuario" class="d-flex align-items-center gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="seccion">
+    <div class="container">
+      <p class="eyebrow">Administración</p>
+      <h1 class="mb-4">Panel del foro</h1>
+
+      <div id="sinPermiso" class="d-none estado-lista"></div>
+
+      <div id="panel" class="d-none">
+        <div class="row g-3 mb-4" id="resumen"></div>
+
+        <ul class="nav nav-tabs mb-4" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabReportes" type="button" role="tab">Reportes <span class="badge bg-danger d-none" id="badgeReportes"></span></button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabComunicados" type="button" role="tab">Comunicados</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabAnuncios" type="button" role="tab">Avisos</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabVideos" type="button" role="tab">Videos</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabUsuarios" type="button" role="tab">Usuarios</button></li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Reportes -->
+          <div class="tab-pane fade show active" id="tabReportes" role="tabpanel">
+            <div id="listaReportes"></div>
+          </div>
+
+          <!-- Comunicados -->
+          <div class="tab-pane fade" id="tabComunicados" role="tabpanel">
+            <div class="d-flex justify-content-between mb-3">
+              <p class="text-gris mb-0">Comunicados oficiales con su PDF.</p>
+              <button class="btn btn-verde" data-nuevo="comunicado"><i class="bi bi-plus-lg me-1"></i>Nuevo comunicado</button>
+            </div>
+            <div class="table-responsive"><table class="table align-middle bg-white shadow-sm">
+              <thead><tr><th>Fecha</th><th>Título</th><th>Área</th><th>PDF</th><th class="text-end">Acciones</th></tr></thead>
+              <tbody id="tablaComunicados"></tbody>
+            </table></div>
+          </div>
+
+          <!-- Avisos -->
+          <div class="tab-pane fade" id="tabAnuncios" role="tabpanel">
+            <div class="d-flex justify-content-between mb-3">
+              <p class="text-gris mb-0">En el inicio se muestran los próximos avisos según su fecha.</p>
+              <button class="btn btn-verde" data-nuevo="anuncio"><i class="bi bi-plus-lg me-1"></i>Nuevo aviso</button>
+            </div>
+            <div class="table-responsive"><table class="table align-middle bg-white shadow-sm">
+              <thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th class="text-end">Acciones</th></tr></thead>
+              <tbody id="tablaAnuncios"></tbody>
+            </table></div>
+          </div>
+
+          <!-- Videos -->
+          <div class="tab-pane fade" id="tabVideos" role="tabpanel">
+            <div class="d-flex justify-content-between mb-3">
+              <p class="text-gris mb-0">Sube el video a YouTube (puede ser "No listado") y pega aquí el enlace.</p>
+              <button class="btn btn-verde" data-nuevo="video"><i class="bi bi-plus-lg me-1"></i>Nuevo video</button>
+            </div>
+            <div class="table-responsive"><table class="table align-middle bg-white shadow-sm">
+              <thead><tr><th>Título</th><th>YouTube</th><th>Duración</th><th class="text-end">Acciones</th></tr></thead>
+              <tbody id="tablaVideos"></tbody>
+            </table></div>
+          </div>
+
+          <!-- Usuarios -->
+          <div class="tab-pane fade" id="tabUsuarios" role="tabpanel">
+            <div class="input-group mb-3 buscador-admin">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="search" id="buscarUsuario" class="form-control" placeholder="Buscar por nombre o correo" aria-label="Buscar usuario">
+            </div>
+            <p class="small text-gris">Cambia el rol para que aparezca la insignia de Docente, Oficial, etc. Para restablecer una contraseña usa en el servidor: <code>php herramientas/crearUsuario.php "Nombre" correo rol</code>.</p>
+            <div class="table-responsive"><table class="table align-middle bg-white shadow-sm">
+              <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Cargo</th><th>Activo</th><th class="text-end"></th></tr></thead>
+              <tbody id="tablaUsuarios"></tbody>
+            </table></div>
+            <div class="text-center"><button class="btn btn-outline-verde d-none" id="masUsuarios">Cargar más</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Modal genérico de edición ===== -->
+  <div class="modal fade" id="modalAdmin" tabindex="-1" aria-labelledby="tituloAdmin" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <form class="modal-content" id="formAdmin" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloAdmin">Editar</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="camposAdmin"></div>
+        <div class="modal-footer">
+          <div class="alert alert-danger d-none w-100 mb-2" role="alert"></div>
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-verde">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Comunidad ITLA · Instituto Tecnológico Latinoamericano</span>
+      <span><a href="index.html">Volver al sitio</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
