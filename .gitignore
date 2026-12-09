@@ -2,13 +2,3 @@
 .vscode/
 .idea/
 .claude/
-
-# Configuración con contraseñas del servidor
-api/config.local.php
-
-# Archivos que sube el administrador (PDF, miniaturas): viven solo en el servidor
-uploads/*
-!uploads/.htaccess
-
-# Python de las pruebas
-__pycache__/

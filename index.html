@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inicio | Comunidad ITLA</title>
-  <meta name="description" content="Foro ITLA: anuncios, comunicados oficiales, foro y videos de la comunidad del Instituto Tecnológico Latinoamericano.">
   <link rel="icon" href="img/logo-itla.png">
 
   <!-- Bootstrap 5 + íconos -->
@@ -14,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Estilos propios -->
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
   <script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.setAttribute("data-bs-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -44,11 +43,12 @@
           <li class="nav-item"><a class="nav-link" href="videos.html">Videos</a></li>
         </ul>
         <div class="d-flex align-items-center gap-3">
-          <form class="input-group buscador" role="search" action="buscar.html">
+          <div class="input-group buscador">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="search" name="q" class="form-control" placeholder="Buscar en la comunidad" aria-label="Buscar" maxlength="100">
-          </form>
-          <div id="zonaUsuario" class="d-flex align-items-center gap-3"></div>
+            <input type="search" class="form-control" placeholder="Buscar en la comunidad" aria-label="Buscar">
+          </div>
+          <span id="zonaTema"></span>
+          <a href="login.html" class="btn btn-itla btn-sm px-3 text-nowrap"><i class="bi bi-person me-1"></i>Entrar</a>
         </div>
       </div>
     </div>
@@ -79,7 +79,7 @@
                 <span class="avatar avatar-azul">AM</span>
                 <div>
                   Comunidad activa
-                  <div class="text-gris fw-normal small"><span data-stat="miembros">–</span> miembros</div>
+                  <div class="text-gris fw-normal small">+2,400 miembros</div>
                 </div>
               </div>
             </div>
@@ -89,19 +89,19 @@
         <!-- Estadísticas -->
         <div class="row stats g-0 mt-5">
           <div class="col-6 col-md-3 stat">
-            <div class="numero" data-stat="anuncios">–</div>
+            <div class="numero">24</div>
             <div class="etiqueta">Anuncios este mes</div>
           </div>
           <div class="col-6 col-md-3 stat">
-            <div class="numero" data-stat="comunicados">–</div>
+            <div class="numero">08</div>
             <div class="etiqueta">Comunicados recientes</div>
           </div>
           <div class="col-6 col-md-3 stat">
-            <div class="numero" data-stat="temas">–</div>
-            <div class="etiqueta">Conversaciones en el foro</div>
+            <div class="numero">1.2k</div>
+            <div class="etiqueta">Conversaciones activas</div>
           </div>
           <div class="col-6 col-md-3 stat">
-            <div class="numero" data-stat="videos">–</div>
+            <div class="numero">06</div>
             <div class="etiqueta">Videos de la comunidad</div>
           </div>
         </div>
@@ -152,24 +152,41 @@
         <div class="d-flex justify-content-between align-items-end mb-4">
           <div>
             <p class="eyebrow">Anuncios</p>
-            <h2 class="mb-0">Próximos avisos</h2>
+            <h2 class="mb-0">Avisos del mes</h2>
           </div>
         </div>
-        <div class="row g-4" id="listaAnuncios" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ===== Lo último del foro ===== -->
-    <section class="seccion pt-0">
-      <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
-          <div>
-            <p class="eyebrow">Foro</p>
-            <h2 class="mb-0">Conversaciones recientes</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Evento</span>
+                <h5 class="card-title">Tech Talk 2025</h5>
+                <p class="card-text text-gris">Innovación y empleabilidad con egresados y empresas invitadas.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 24 ene 2025</div>
+            </div>
           </div>
-          <a href="foro.html" class="link-flecha">Ver todo el foro <i class="bi bi-arrow-right ms-1"></i></a>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Fecha límite</span>
+                <h5 class="card-title">Convocatoria de becas</h5>
+                <p class="card-text text-gris">Entrega de documentos en la Oficina de Becas.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 31 ene 2025</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <span class="badge bg-menta text-verde mb-2">Novedad</span>
+                <h5 class="card-title">Inicio de cuatrimestre</h5>
+                <p class="card-text text-gris">Consulta horarios y lineamientos del nuevo período académico.</p>
+              </div>
+              <div class="card-footer bg-white border-0 text-gris small"><i class="bi bi-calendar-event me-1"></i> 03 feb 2025</div>
+            </div>
+          </div>
         </div>
-        <div class="list-group shadow-sm" id="ultimosTemas" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -188,7 +205,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/app.js?v=2"></script>
-  <script src="js/inicio.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
