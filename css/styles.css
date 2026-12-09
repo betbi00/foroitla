@@ -656,6 +656,7 @@ button.avatar { cursor: pointer; }
 .tema-detalle h1 { word-break: break-word; }
 .mensaje { color: var(--texto); line-height: 1.65; word-break: break-word; }
 .mensaje p:last-child { margin-bottom: 0; }
+.mensaje p:has(+ p) { margin-bottom: .6rem; }
 .tag { text-decoration: none; }
 .tag:hover { background: var(--menta); color: var(--acento-texto); }
 .respuesta { scroll-margin-top: 110px; }
@@ -665,6 +666,7 @@ button.avatar { cursor: pointer; }
 
 /* Comunicados */
 .texto-comunicado { color: var(--texto); line-height: 1.7; white-space: normal; }
+.texto-comunicado p { margin-bottom: .6rem; }
 
 /* Login */
 .pagina-login { background: linear-gradient(135deg, var(--fondo) 55%, var(--menta)); min-height: 100vh; }
@@ -693,6 +695,8 @@ button.avatar { cursor: pointer; }
   body.imprimiendo-modal .modal-dialog { max-width: 100%; margin: 0; }
   body.imprimiendo-modal .modal-content { border: 0; }
   body.imprimiendo-modal .modal-dialog-scrollable .modal-body { overflow: visible; }
+  body.imprimiendo-modal .modal-dialog-scrollable .modal-content { max-height: none; overflow: visible; }
+  body.imprimiendo-modal .modal { overflow: visible !important; }
   body.imprimiendo-modal .modal-backdrop { display: none !important; }
 }
 

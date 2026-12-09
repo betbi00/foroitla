@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.setAttribute("data-bs-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -65,106 +65,9 @@
         <button class="btn btn-sm" data-cat="Eventos">Eventos</button>
       </div>
 
-      <div id="listaTemas">
+      <div id="listaTemas" aria-live="polite"></div>
 
-        <!-- Tema 1 -->
-        <article class="tema d-flex gap-4" data-cat="Carreras / Áreas">
-          <div class="icono-tema d-none d-sm-flex"><i class="bi bi-book"></i></div>
-          <div class="flex-grow-1">
-            <div class="d-flex justify-content-between">
-              <span class="categoria">Carreras / Áreas</span>
-              <span class="fecha">Ayer</span>
-            </div>
-            <div class="d-flex justify-content-between align-items-start gap-3">
-              <h3><a href="#">Ruta recomendada para iniciar en Desarrollo de Software</a></h3>
-              <span class="respuestas text-nowrap"><strong>24</strong> respuestas</span>
-            </div>
-            <div class="row align-items-center g-2">
-              <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">
-                <span class="avatar avatar-sm">IC</span>
-                Ing. Carlos Méndez · Docente de Tecnología
-                <span class="badge-rol rol-docente ms-2">Docente</span>
-              </div>
-              <div class="col-lg-4 hashtags"><span>#Software</span><span>#Orientación</span></div>
-              <div class="col-lg-1 text-lg-end"><a href="#" class="flecha" aria-label="Abrir tema"><i class="bi bi-arrow-right"></i></a></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tema 2 -->
-        <article class="tema d-flex gap-4" data-cat="Trámites y becas">
-          <div class="icono-tema d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
-          <div class="flex-grow-1">
-            <div class="d-flex justify-content-between">
-              <span class="categoria">Trámites y becas</span>
-              <span class="fecha">13 ene 2025</span>
-            </div>
-            <div class="d-flex justify-content-between align-items-start gap-3">
-              <h3><a href="#">Documentos necesarios para solicitar una beca</a></h3>
-              <span class="respuestas text-nowrap"><strong>12</strong> respuestas</span>
-            </div>
-            <div class="row align-items-center g-2">
-              <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">
-                <span class="avatar avatar-sm">BE</span>
-                Bienestar Estudiantil · Oficina de Becas
-                <span class="badge-rol rol-oficial ms-2">Oficial</span>
-              </div>
-              <div class="col-lg-4 hashtags"><span>#Becas</span><span>#Trámites</span></div>
-              <div class="col-lg-1 text-lg-end"><a href="#" class="flecha" aria-label="Abrir tema"><i class="bi bi-arrow-right"></i></a></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tema 3 -->
-        <article class="tema d-flex gap-4" data-cat="Vida estudiantil">
-          <div class="icono-tema d-none d-sm-flex"><i class="bi bi-people"></i></div>
-          <div class="flex-grow-1">
-            <div class="d-flex justify-content-between">
-              <span class="categoria">Vida estudiantil</span>
-              <span class="fecha">12 ene 2025</span>
-            </div>
-            <div class="d-flex justify-content-between align-items-start gap-3">
-              <h3><a href="#">Voluntariado ITLA: únete a las jornadas de impacto</a></h3>
-              <span class="respuestas text-nowrap"><strong>9</strong> respuestas</span>
-            </div>
-            <div class="row align-items-center g-2">
-              <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">
-                <span class="avatar avatar-sm">LC</span>
-                Laura Castillo · Coordinación de Vida Estudiantil
-                <span class="badge-rol rol-departamento ms-2">Departamento</span>
-              </div>
-              <div class="col-lg-4 hashtags"><span>#Comunidad</span><span>#Voluntariado</span></div>
-              <div class="col-lg-1 text-lg-end"><a href="#" class="flecha" aria-label="Abrir tema"><i class="bi bi-arrow-right"></i></a></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tema 4 -->
-        <article class="tema d-flex gap-4" data-cat="Eventos">
-          <div class="icono-tema d-none d-sm-flex"><i class="bi bi-mortarboard"></i></div>
-          <div class="flex-grow-1">
-            <div class="d-flex justify-content-between">
-              <span class="categoria">Eventos</span>
-              <span class="fecha">11 ene 2025</span>
-            </div>
-            <div class="d-flex justify-content-between align-items-start gap-3">
-              <h3><a href="#">Tech Talk: innovación y empleabilidad en 2025</a></h3>
-              <span class="respuestas text-nowrap"><strong>31</strong> respuestas</span>
-            </div>
-            <div class="row align-items-center g-2">
-              <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">
-                <span class="avatar avatar-sm">DV</span>
-                Dirección de Vinculación · Dirección
-                <span class="badge-rol rol-direccion ms-2">Dirección</span>
-              </div>
-              <div class="col-lg-4 hashtags"><span>#Eventos</span><span>#Empleo</span></div>
-              <div class="col-lg-1 text-lg-end"><a href="#" class="flecha" aria-label="Abrir tema"><i class="bi bi-arrow-right"></i></a></div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <p id="sinResultados" class="mt-4 d-none" style="color: rgba(255,255,255,.7)">No hay conversaciones en esta categoría.</p>
+      <p id="sinResultados" class="mt-4 d-none text-gris">No hay conversaciones que coincidan.</p>
     </div>
   </main>
 
@@ -179,7 +82,7 @@
         <div class="modal-body">
           <div class="mb-3">
             <label for="temaTitulo" class="form-label">Título</label>
-            <input type="text" class="form-control" id="temaTitulo" required placeholder="¿Sobre qué quieres conversar?">
+            <input type="text" class="form-control" id="temaTitulo" required minlength="5" maxlength="120" placeholder="¿Sobre qué quieres conversar?">
           </div>
           <div class="mb-3">
             <label for="temaCategoria" class="form-label">Categoría</label>
@@ -192,12 +95,12 @@
           </div>
           <div class="mb-3">
             <label for="temaEtiquetas" class="form-label">Etiquetas</label>
-            <input type="text" class="form-control" id="temaEtiquetas" placeholder="Ej. Software, Becas">
+            <input type="text" class="form-control" id="temaEtiquetas" maxlength="60" placeholder="Ej. Software, Becas">
             <div class="form-text">Sepáralas con comas.</div>
           </div>
           <div>
             <label for="temaMensaje" class="form-label">Mensaje</label>
-            <textarea class="form-control" id="temaMensaje" rows="3"></textarea>
+            <textarea class="form-control" id="temaMensaje" rows="3" maxlength="2000"></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -221,6 +124,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/temas.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

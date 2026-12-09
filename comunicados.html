@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <script>try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.setAttribute("data-bs-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -63,45 +63,45 @@
       <div class="d-grid gap-3" id="listaComunicados">
 
         <!-- Comunicado 01 -->
-        <article class="comunicado d-flex gap-4" data-area="Rectoría ITLA">
+        <article class="comunicado d-flex gap-4" data-area="Rectoría ITLA" data-comunicado="1">
           <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
           <div>
             <div class="meta">09 ene 2025 &nbsp;•&nbsp; Rectoría ITLA</div>
             <h3>Circular 01-2025: lineamientos para el nuevo período académico</h3>
             <p>Conoce las fechas clave, procesos de inscripción y orientaciones generales para iniciar con éxito.</p>
             <div class="d-flex gap-4">
-              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
-              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+              <a href="#" class="link-flecha" data-accion="leer">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf" data-accion="pdf" title="Abre la ventana para guardar como PDF"><i class="bi bi-download me-1"></i> PDF</a>
             </div>
           </div>
           <span class="numero">01</span>
         </article>
 
         <!-- Comunicado 02 -->
-        <article class="comunicado d-flex gap-4" data-area="Dirección Académica">
+        <article class="comunicado d-flex gap-4" data-area="Dirección Académica" data-comunicado="2">
           <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
           <div>
             <div class="meta">20 dic 2024 &nbsp;•&nbsp; Dirección Académica</div>
             <h3>Reglamento actualizado de evaluación estudiantil</h3>
             <p>Documento de referencia para estudiantes y docentes sobre criterios, calificaciones y recuperación.</p>
             <div class="d-flex gap-4">
-              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
-              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+              <a href="#" class="link-flecha" data-accion="leer">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf" data-accion="pdf" title="Abre la ventana para guardar como PDF"><i class="bi bi-download me-1"></i> PDF</a>
             </div>
           </div>
           <span class="numero">02</span>
         </article>
 
         <!-- Comunicado 03 -->
-        <article class="comunicado d-flex gap-4" data-area="Servicios Tecnológicos">
+        <article class="comunicado d-flex gap-4" data-area="Servicios Tecnológicos" data-comunicado="3">
           <div class="icono-doc d-none d-sm-flex"><i class="bi bi-file-earmark-text"></i></div>
           <div>
             <div class="meta">17 dic 2024 &nbsp;•&nbsp; Servicios Tecnológicos</div>
             <h3>Comunicado sobre uso responsable de laboratorios</h3>
             <p>Recomendaciones para cuidar los equipos y mantener espacios de aprendizaje seguros.</p>
             <div class="d-flex gap-4">
-              <a href="#" class="link-flecha" data-bs-toggle="modal" data-bs-target="#modalComunicado">Leer comunicado <i class="bi bi-arrow-right"></i></a>
-              <a href="#" class="link-pdf"><i class="bi bi-download me-1"></i> PDF</a>
+              <a href="#" class="link-flecha" data-accion="leer">Leer comunicado <i class="bi bi-arrow-right"></i></a>
+              <a href="#" class="link-pdf" data-accion="pdf" title="Abre la ventana para guardar como PDF"><i class="bi bi-download me-1"></i> PDF</a>
             </div>
           </div>
           <span class="numero">03</span>
@@ -112,19 +112,22 @@
     </div>
   </main>
 
-  <!-- Modal de lectura (avance: contenido de ejemplo) -->
+  <!-- Ventana de lectura: el texto viene de js/comunicados.js -->
   <div class="modal fade" id="modalComunicado" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="tituloModal">Comunicado</h5>
+          <div>
+            <div class="small text-gris mb-1" id="metaModal"></div>
+            <h5 class="modal-title" id="tituloModal">Comunicado</h5>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body text-gris">
-          <p>Aquí se mostrará el texto completo del comunicado oficial. En esta etapa del proyecto el contenido es de ejemplo.</p>
-        </div>
+        <div class="modal-body texto-comunicado" id="textoComunicado"></div>
         <div class="modal-footer">
-          <a href="#" class="btn btn-itla"><i class="bi bi-download me-2"></i>Descargar PDF</a>
+          <small class="text-gris me-auto">Se abre la ventana de impresión: elige <strong>Guardar como PDF</strong>.</small>
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-itla" id="btnPdf"><i class="bi bi-download me-2"></i>Descargar PDF</button>
         </div>
       </div>
     </div>
@@ -143,6 +146,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/comunicados.js?v=7"></script>
 </body>
 </html>

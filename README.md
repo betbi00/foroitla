@@ -15,8 +15,9 @@ Esta versión es **solo el diseño** (front-end): las páginas tienen contenido 
 | Página | Qué tiene |
 |---|---|
 | `index.html` | **Inicio**: estadísticas, secciones de la comunidad y avisos del mes |
-| `comunicados.html` | **Comunicados**: documentos oficiales con búsqueda y filtro por área |
-| `foro.html` | **Foro**: temas por categoría, búsqueda y formulario para publicar un tema (se agrega solo en la página) |
+| `comunicados.html` | **Comunicados**: documentos oficiales con búsqueda, filtro por área, lectura completa y PDF (se guarda desde la ventana de impresión) |
+| `foro.html` | **Foro**: temas por categoría, búsqueda y formulario para publicar un tema |
+| `tema.html` | **Conversación**: el tema completo con sus respuestas y un formulario para responder |
 | `videos.html` | **Videos**: video destacado y lista (marcados como "Próximamente" hasta tener sus enlaces de YouTube) |
 | `login.html` | **Entrar / crear cuenta**: diseño del formulario, solo para correos **@itla.mx** |
 | `404.html` | Página de error para enlaces que no existen |
@@ -32,7 +33,9 @@ Esta versión es **solo el diseño** (front-end): las páginas tienen contenido 
 ## Hecho con
 
 - HTML, CSS, [Bootstrap 5](https://getbootstrap.com/) y Bootstrap Icons
-- JavaScript sin frameworks (`js/main.js`)
+- JavaScript sin frameworks: `js/main.js` (filtros, búsqueda, modo nocturno), `js/temas.js` (conversaciones de ejemplo), `js/comunicados.js` (texto de los comunicados) y `js/tema.js` (página de conversación)
+
+Los temas y respuestas que se publican durante la presentación se guardan en la pestaña del navegador: se mantienen al cambiar de página y se borran al cerrarla.
 
 ## Cómo verlo
 

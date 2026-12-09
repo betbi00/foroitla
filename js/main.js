@@ -64,62 +64,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buscador.addEventListener("input", filtrarTemas);
 
-    // Publicar un nuevo tema (solo en la página, todavía sin base de datos)
-    const iconos = {
-      "Carreras / Áreas": "bi-book",
-      "Trámites y becas": "bi-file-earmark-text",
-      "Vida estudiantil": "bi-people",
-      "Eventos": "bi-mortarboard",
+    // Pinta los temas desde js/temas.js; cada uno abre su conversación en tema.html
+    const pintarTemas = () => {
+      listaTemas.innerHTML = Foro.todos().map((t) => `
+        <article class="tema d-flex gap-4" data-cat="${esc(t.categoria)}">
+          <div class="icono-tema d-none d-sm-flex"><i class="bi ${t.icono}"></i></div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex justify-content-between">
+              <span class="categoria">${esc(t.categoria)}</span>
+              <span class="fecha">${esc(t.fecha)}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <h3><a href="tema.html?id=${t.id}">${esc(t.titulo)}</a></h3>
+              <span class="respuestas text-nowrap"><strong>${t.respuestas.length}</strong> ${t.respuestas.length === 1 ? "respuesta" : "respuestas"}</span>
+            </div>
+            <div class="row align-items-center g-2">
+              <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">${autorHtml(t.autor)}</div>
+              <div class="col-lg-4 hashtags">${t.etiquetas.map((e) => `<span>#${esc(e)}</span>`).join("")}</div>
+              <div class="col-lg-1 text-lg-end"><a href="tema.html?id=${t.id}" class="flecha" aria-label="Abrir: ${esc(t.titulo)}"><i class="bi bi-arrow-right"></i></a></div>
+            </div>
+          </div>
+        </article>`).join("");
+      filtrarTemas();
     };
+    // ?q= viene del buscador de la página de conversación o de una etiqueta
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) buscador.value = q;
+    pintarTemas();
 
+    // Publicar un nuevo tema (se guarda en la pestaña mientras dure la presentación)
     const form = document.getElementById("formNuevoTema");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const titulo = document.getElementById("temaTitulo").value.trim();
-      const categoria = document.getElementById("temaCategoria").value;
-      const etiquetas = document.getElementById("temaEtiquetas").value
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean);
-
-      const articulo = document.createElement("article");
-      articulo.className = "tema d-flex gap-4";
-      articulo.dataset.cat = categoria;
-      articulo.innerHTML = `
-        <div class="icono-tema d-none d-sm-flex"><i class="bi ${iconos[categoria]}"></i></div>
-        <div class="flex-grow-1">
-          <div class="d-flex justify-content-between">
-            <span class="categoria"></span>
-            <span class="fecha">Ahora</span>
-          </div>
-          <div class="d-flex justify-content-between align-items-start gap-3">
-            <h3><a href="#"></a></h3>
-            <span class="respuestas text-nowrap"><strong>0</strong> respuestas</span>
-          </div>
-          <div class="row align-items-center g-2">
-            <div class="col-lg-7 d-flex flex-wrap align-items-center gap-2 autor">
-              <span class="avatar avatar-sm">JS</span> Tú · Estudiante
-            </div>
-            <div class="col-lg-4 hashtags"></div>
-            <div class="col-lg-1 text-lg-end"><a href="#" class="flecha" aria-label="Abrir tema"><i class="bi bi-arrow-right"></i></a></div>
-          </div>
-        </div>`;
-
-      // textContent evita insertar HTML escrito por el usuario
-      articulo.querySelector(".categoria").textContent = categoria;
-      articulo.querySelector("h3 a").textContent = titulo;
-      const hashtags = articulo.querySelector(".hashtags");
-      etiquetas.forEach((t) => {
-        const span = document.createElement("span");
-        span.textContent = "#" + t.replace(/^#/, "");
-        hashtags.appendChild(span);
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        return;
+      }
+      Foro.agregarTema({
+        titulo: document.getElementById("temaTitulo").value.trim(),
+        categoria: document.getElementById("temaCategoria").value,
+        etiquetas: document.getElementById("temaEtiquetas").value.split(",").map((t) => t.trim().replace(/^#/, "")).filter(Boolean),
+        mensaje: document.getElementById("temaMensaje").value.trim(),
       });
-
-      listaTemas.prepend(articulo);
       form.reset();
+      form.classList.remove("was-validated");
       bootstrap.Modal.getInstance(document.getElementById("modalNuevoTema")).hide();
-      filtrarTemas();
+      pintarTemas();
+      aviso("Tema publicado. Ábrelo para ver la conversación.");
     });
   }
 });
@@ -197,14 +188,6 @@ document.addEventListener("DOMContentLoaded", () => {
       aviso(`"${el.dataset.video}" todavía no tiene enlace de YouTube. Estará disponible pronto.`);
     })
   );
-
-  // ---------- Foro: la conversación completa todavía no existe en esta versión ----------
-  document.getElementById("listaTemas")?.addEventListener("click", (e) => {
-    const enlace = e.target.closest('a[href="#"]');
-    if (!enlace) return;
-    e.preventDefault();
-    aviso("Vista de diseño: la conversación completa estará disponible pronto.");
-  });
 
   // ---------- Login: validación del formulario (vista de diseño, sin servidor) ----------
   document.querySelectorAll(".ver-contrasena").forEach((b) =>
